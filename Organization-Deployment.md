@@ -45,6 +45,44 @@ Enter Card Security Numbers [______]
 Enter billing address [_______]
 [Submit]
 ```
+- Customer Service EC2 Instance
+  - ssh into the instance and install apache2; start apache2
+  - create a basic html webpage and php script which creates a webpage in the formats below
+  - Link inputs to SQL Table
+```
+Hello! If you are experiencing technical difficulties, have questions about a product, or have any other related troubles or complaints, please call this number 123-456-7890 or submit a help ticket below:
+
+Help ticket:
+Email address: [____]
+Describe the issue here [____]
+[Submit]
+```
+4. Create and connect a security group for the EC2 Instances
+- Allow ssh from local IP
+- Allow HTTP and HTTPS from all IPs
+5. Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
+- HR and Management
+  - Create Bucket
+  - Limit Public access with IAM Analyzer for S3
+  - Add in employee documents and sql table with information
+- Marketing
+  - Create Bucket
+  - Limit Public access with IAM Analyzer for S3
+  - Add in promotional materials
+- Sales
+  - Create Bucket
+  - Limit Public access with IAM Analyzer for S3
+6. Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)
+- Sales
+  - Create MariaDB database
+  - Add information of previous sales
+  - Write stored procedure to subtract from inventory whenever a new sale is made
+  - Write a trigger to call stored procedure when sales database is updated
+- Inventory
+  - Create MariaDB database
+  - Add information of current inventory
+- Change access control permissions so that Sales and Inventory RDSs can access each other
+
 
 
 
