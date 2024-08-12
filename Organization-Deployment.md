@@ -65,6 +65,7 @@ Describe the issue here [____]
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
   - Add in employee documents and sql table with information
+  - Save EC2 ssh keys here
 - Marketing
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
