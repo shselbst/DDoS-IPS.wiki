@@ -1,6 +1,7 @@
 ####  This page describes the process of how the target organization described [here](https://github.com/shselbst/DDoS-IPS/wiki/DDoS%E2%80%90IPS-Wiki-Target-Organization) will be deployed in AWS
 
 # how are we taking care of ssh keys?
+# there is now a new s3 bucket in sales
 
 1. Set Up Virtual Private Cloud (VPC) in [VPC Dashboard](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Home:)
  - Assign IPv4 CIDR, leaving 16 bits for Host-id (ex. 123.45.0.0/16) 
