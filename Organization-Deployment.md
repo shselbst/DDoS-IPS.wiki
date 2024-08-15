@@ -62,15 +62,21 @@ Describe the issue here [____]
 - HR and Management
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
+  - Utilize Server-side encryption with Amazon S3 managed Keys
+  - Enable Bucket Versioning
   - Add in employee documents and sql table with information
   - Save EC2 ssh keys here
 - Marketing
   - Create Bucket
+  - Utilize Server-side encryption with Amazon S3 managed Keys
+  - Enable Bucket Versioning
   - Limit Public access with IAM Analyzer for S3
   - Add in promotional materials
 - Sales
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
+  - Utilize Server-side encryption with Amazon S3 managed Keys
+  - Enable Bucket Versioning
 6. Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)
 - Sales
   - Create MariaDB database
