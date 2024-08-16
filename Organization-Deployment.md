@@ -20,7 +20,8 @@
   - right-click on your new windows instance the EC2 Running instances dashboard
     - In the security tab, click on "Get Windows Password" 
     - Upload the personal key-pair you associated it to earlier to decrypt the windows password and save it somewhere secure on your local machine
-![Screenshot (332)](https://github.com/user-attachments/assets/6a09f688-177f-451b-aa41-6369f04fd46d)
+![Screenshot (332)](https://github.com/user-attachments/assets/1982c292-bb64-49c8-8ed0-8165b4f2732e)
+
 
 - Create a new ".pem" key pair for this organization and save it on the local machine for now
 - In network settings of each instance, change the vpc to the vpc created earlier
