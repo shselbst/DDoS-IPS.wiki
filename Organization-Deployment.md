@@ -59,7 +59,7 @@ Describe the issue here [____]
 [Submit]
 ```
 4. Create and connect a security group for the EC2 Instances
-- Allow ssh from local IP
+- Allow ssh from internal subnet CIDR
 - Allow HTTP and HTTPS from all IPs
 5. Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
 - HR and Management
