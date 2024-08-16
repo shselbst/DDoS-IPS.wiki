@@ -3,6 +3,8 @@
 
 1. Set Up Virtual Private Cloud (VPC) in [VPC Dashboard](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Home:)
  - Assign IPv4 CIDR, leaving 16 bits for Host-id (ex. 123.45.0.0/16) 
+![Screenshot (329)](https://github.com/user-attachments/assets/131dbae8-bc6f-4a2a-b35b-798654fd0f0c)
+
 2. Set up [VPC Subnets](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#subnets:) 
 - Create Subnets "External" and "Internal" with different CIDR blocks (ex. 123.45.1.0/24 & 123.45.2.0/24)
 - Create Internal and External [Routing Tables](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#RouteTables:) to assign respectively to the subnets
