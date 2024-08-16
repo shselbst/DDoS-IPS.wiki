@@ -7,8 +7,8 @@
 - Create Subnets "External" and "Internal" with different CIDR blocks (ex. 123.45.1.0/24 & 123.45.2.0/24)
 - Create Internal and External [Routing Tables](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#RouteTables:) to assign respectively to the subnets
   - Internal routing table should target local traffic with destination VPC IPv4 CIDR
-  - External routing table should target the external [internet gateway](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#igws:) and have all traffic as its destination (0.0.0.0/0) 
-    - Create an internet gateway and attach it to the VPC, then add its ID as the target for the external routing table
+  - External routing table should have an additional route in which the target is an external [internet gateway](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#igws:) and have all traffic as its destination (0.0.0.0/0) 
+    - Create an internet gateway attach it to the VPC, then add its ID as the target for a new route in the external routing table
 3. Create and Deploy [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
 - Sales EC2 Instance 
   - ssh into the instance and install apache2; start apache2
