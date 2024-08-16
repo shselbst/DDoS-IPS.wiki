@@ -14,7 +14,7 @@
 3. Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
 - Create and deploy a Windows instance using your personal key-pair. This will serve as the admin desktop through which you ssh into other instances
   - Launch this instance in the internal subnet of your VPC
-![Screenshot (330)](https://github.com/user-attachments/assets/ed773e7a-a7dd-40de-8f3d-57ed8505bb8d)
+![Screenshot (333)](https://github.com/user-attachments/assets/63095a27-a0ce-4578-84f0-b0e8a42c1497)
   - create a new internal security group that allows rdp only from your local IP
 ![Screenshot (331)](https://github.com/user-attachments/assets/d3826e41-2e18-4c75-9cc5-7558a442a7ad)
   - right-click on your new windows instance the EC2 Running instances dashboard
