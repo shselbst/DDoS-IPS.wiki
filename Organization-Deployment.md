@@ -11,6 +11,8 @@
     - Create an internet gateway attach it to the VPC, then add its ID as the target for a new route in the external routing table
 3. Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
 - Create a new key pair for this organization and save it on the local machine for now
+- In network settings of each instance, change the vpc to the vpc created earlier
+  - assign each instance to the external vpc subnet
 - Sales EC2 Instance 
   - ssh into the instance and install apache2; start apache2
   - create a basic html webpage and php script which creates a webpage in the formats below
