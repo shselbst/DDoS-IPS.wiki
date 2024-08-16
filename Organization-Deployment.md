@@ -2,7 +2,7 @@
 
 
 1. Set Up Virtual Private Cloud (VPC) in [VPC Dashboard](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Home:)
- - Assign IPv4 CIDR, leaving 16 bits for Host-id (ex. 123.45.0.0/16) 
+ - Assign IPv4 CIDR, leaving 16 bits for Host-id as seen below 
 ![Screenshot (329)](https://github.com/user-attachments/assets/131dbae8-bc6f-4a2a-b35b-798654fd0f0c)
 
 2. Set up [VPC Subnets](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#subnets:) 
