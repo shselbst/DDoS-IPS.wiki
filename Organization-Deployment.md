@@ -17,7 +17,12 @@
 ![Screenshot (330)](https://github.com/user-attachments/assets/ed773e7a-a7dd-40de-8f3d-57ed8505bb8d)
   - create a new internal security group that allows rdp only from your local IP
 ![Screenshot (331)](https://github.com/user-attachments/assets/d3826e41-2e18-4c75-9cc5-7558a442a7ad)
-- Create a new key pair for this organization and save it on the local machine for now
+  - right-click on your new windows instance the EC2 Running instances dashboard
+    - In the security tab, click on "Get Windows Password" 
+    - Upload the personal key-pair you associated it to earlier to decrypt the windows password and save it somewhere secure on your local machine
+![Screenshot (332)](https://github.com/user-attachments/assets/6a09f688-177f-451b-aa41-6369f04fd46d)
+
+- Create a new ".pem" key pair for this organization and save it on the local machine for now
 - In network settings of each instance, change the vpc to the vpc created earlier
   - assign each instance to the external vpc subnet
 - Sales EC2 Instance 
