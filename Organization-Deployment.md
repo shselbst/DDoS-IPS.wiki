@@ -1,18 +1,18 @@
 ####  This page describes the process of how the target organization described [here](https://github.com/shselbst/DDoS-IPS/wiki/DDoS%E2%80%90IPS-Wiki-Target-Organization) will be deployed in AWS
 
 
-1. Set Up Virtual Private Cloud (VPC) in [VPC Dashboard](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Home:)
+## Set Up Virtual Private Cloud (VPC) in [VPC Dashboard](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Home:)
  - Assign IPv4 CIDR, leaving 16 bits for Host-id as seen below 
 ![Screenshot (329)](https://github.com/user-attachments/assets/131dbae8-bc6f-4a2a-b35b-798654fd0f0c)
 
-2. Set up [VPC Subnets](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#subnets:) 
+## Set up [VPC Subnets](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#subnets:) 
 - Create Subnets "External" and "Internal" with different CIDR blocks (ex. 123.45.1.0/24 & 123.45.2.0/24)
 - Create Internal and External [Routing Tables](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#RouteTables:) to assign respectively to the subnets
   - Internal routing table should target local traffic with destination VPC IPv4 CIDR
   - External routing table should have an additional route in which the target is an external [internet gateway](https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#igws:) and have all traffic as its destination (0.0.0.0/0) 
     - Create an internet gateway attach it to the VPC, then add its ID as the target for a new route in the external routing table
-3. Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
-- Create and deploy a Windows instance using your personal key-pair. This will serve as the admin desktop through which you ssh into other instances
+## Deploy Instances
+### Create and deploy a Windows instance using your personal key-pair. This will serve as the admin desktop through which you ssh into other instances
   - Launch this instance in the internal subnet of your VPC
 ![Screenshot (333)](https://github.com/user-attachments/assets/63095a27-a0ce-4578-84f0-b0e8a42c1497)
   - create a new internal security group that allows rdp only from your local IP
@@ -22,7 +22,7 @@
     - Upload the personal key-pair you associated it to earlier to decrypt the windows password and save it somewhere secure on your local machine
 ![Screenshot (332)](https://github.com/user-attachments/assets/1982c292-bb64-49c8-8ed0-8165b4f2732e)
 
-
+### Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
 - Create a new ".pem" key pair for this organization and save it on the local machine for now
 - In network settings of each instance, change the vpc to the vpc created earlier
   - assign each instance to the external vpc subnet
