@@ -26,7 +26,7 @@
 - Create a new ".pem" key pair for this organization and save it on your admin windows machine (if you're on a windows OS, simply copy and pasting the file works; otherwise you may try something like [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html)
 - In network settings of each instance, change the vpc to the vpc created earlier
   - assign each instance to the external vpc subnet
-- Sales EC2 Instance 
+#### Sales EC2 Instance 
   - ssh into the instance and install apache2; start apache2
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Tables
@@ -59,7 +59,7 @@ Enter Card Security Numbers [______]
 Enter billing address [_______]
 [Submit]
 ```
-- Customer Service EC2 Instance
+#### Customer Service EC2 Instance
   - ssh into the instance and install apache2; start apache2
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Table
@@ -71,29 +71,29 @@ Email address: [____]
 Describe the issue here [____]
 [Submit]
 ```
-4. Create and connect a security group for the EC2 Instances
+## Create and connect a security group for the EC2 Instances
 - Allow ssh from internal subnet CIDR
 - Allow HTTP and HTTPS from all IPs
-5. Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
-- HR and Management
+## Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
+### HR and Management
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
   - Add in employee documents and sql table with information
   - Save EC2 ssh keys here
-- Marketing
+### Marketing
   - Create Bucket
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
   - Limit Public access with IAM Analyzer for S3
   - Add in promotional materials
-- Sales
+### Sales
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
-6. Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)
+## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)
 - Sales
   - Create MariaDB database
   - Add information of previous sales
