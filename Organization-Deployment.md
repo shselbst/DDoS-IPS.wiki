@@ -23,6 +23,7 @@
 ![Screenshot (332)](https://github.com/user-attachments/assets/1982c292-bb64-49c8-8ed0-8165b4f2732e)
 
 ### Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
+- Note: when SSH-ing into these instances, you will use their private IPs, not their public
 - Create a new ".pem" key pair for this organization and save it on your admin windows machine (if you're on a windows OS, simply copy and pasting the file works; otherwise you may try something like [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html)
 - In network settings of each instance, change the vpc to the vpc created earlier
   - assign each instance to the external vpc subnet
