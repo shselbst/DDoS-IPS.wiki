@@ -84,28 +84,47 @@ Describe the issue here [____]
   - Add in employee documents and sql table with information
   - Save EC2 ssh keys here
 ### Marketing
+#### This bucket contains information which is already public, so we will be allowing public read access in order to display images
   - Create Bucket
+  - Enable ACLs
+    - Keep "Bucket owner preferred"
+  - In the "Block Public Access" Settings, check only "Block public access to buckets and objects granted through new access control lists (ACLs)" and "Block public access to buckets and objects granted through new public bucket or access point policies"
+![Screenshot (337)](https://github.com/user-attachments/assets/fb8ebbc8-4a89-46e6-9f52-13fe557bc720)
   - Utilize Server-side encryption with Amazon S3 managed Keys
+![Screenshot (338)](https://github.com/user-attachments/assets/be05ae37-4013-4aca-a151-b6fd5791347b)
+
   - Enable Bucket Versioning
-  - Limit Public access with IAM Analyzer for S3
   - Add in promotional materials
+    - When adding to this bucket, make sure to check "Grant public-read access" in the ACL section 
+![Screenshot (339)](https://github.com/user-attachments/assets/1143fc5d-8516-4606-ad38-95c3f0227b5c)
+
 ### Sales
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
 
-Iddentity-based policy in Vocareum disallows creation of RDS and IAM use 
+Identity-based policy in Vocareum disallows creation of RDS and IAM use, so we are unable to perform this step 
 ~~## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)~~
+
 ~~- Sales~~
+
   ~~- Create MariaDB database~~
+
   ~~- Add information of previous sales~~
+
   ~~- Write stored procedure to subtract from inventory whenever a new sale is made~~
+
   ~~- Write a trigger to call stored procedure when sales database is updated~~
+
 ~~- Inventory~~
+
   ~~- Create MariaDB database~~
+
   ~~- Add information of current inventory~~
+
 ~~- Change access control permissions so that Sales and Inventory RDSs can access each other~~
+
 
 
 
