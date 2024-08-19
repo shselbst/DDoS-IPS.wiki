@@ -81,7 +81,8 @@ Enter billing address [_______]
     - When asked for root password, set one and remember it for later. Recall your username is "root"
     - Log in to your MySQL Server: **mysql -u root -p** and enter your password
     - Create a new database: **mysql> CREATE DATABASE name;**
-    - Switch current database to the one you just made: **CREATE TABLE help_tickets (email VARCHAR(255), issue TEXT);**
+    - Switch current database to the one you just made: **USE name**
+    - Create help_ticket table within that database: **CREATE TABLE help_tickets (email VARCHAR(255), issue TEXT);**
     - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
       - Whatever credentials you add here should be used in your script
     - Make sure mysqli is intalled: **yum install php-mysqli**
