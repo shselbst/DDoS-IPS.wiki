@@ -94,16 +94,18 @@ Describe the issue here [____]
   - Limit Public access with IAM Analyzer for S3
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
-~~## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)
-- Sales
-  - Create MariaDB database
-  - Add information of previous sales
-  - Write stored procedure to subtract from inventory whenever a new sale is made
-  - Write a trigger to call stored procedure when sales database is updated
-- Inventory
-  - Create MariaDB database
-  - Add information of current inventory
-- Change access control permissions so that Sales and Inventory RDSs can access each other~~
+
+Iddentity-based policy in Vocareum disallows creation of RDS and IAM use 
+~~## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)~~
+~~- Sales~~
+  ~~- Create MariaDB database~~
+  ~~- Add information of previous sales~~
+  ~~- Write stored procedure to subtract from inventory whenever a new sale is made~~
+  ~~- Write a trigger to call stored procedure when sales database is updated~~
+~~- Inventory~~
+  ~~- Create MariaDB database~~
+  ~~- Add information of current inventory~~
+~~- Change access control permissions so that Sales and Inventory RDSs can access each other~~
 
 
 
