@@ -88,6 +88,10 @@ Describe the issue here [____]
   - Add in promotional materials
     - When adding to this bucket, make sure to check "Grant public-read access" in the ACL section 
 ![Screenshot (339)](https://github.com/user-attachments/assets/1143fc5d-8516-4606-ad38-95c3f0227b5c)
+    - **EDIT PHP SCRIPT IN SALES TO CONTAIN THESE URLS**
+      - [Image1](https://55-org-marketing1.s3.amazonaws.com/telescope1.jpeg)
+      - [Image2](https://55-org-marketing1.s3.amazonaws.com/telescope2.jpeg)
+      - [Image3](https://55-org-marketing1.s3.amazonaws.com/telescope3.jpeg)
 ### HR and Management
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
