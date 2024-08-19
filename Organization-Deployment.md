@@ -65,7 +65,20 @@ Enter billing address [_______]
 #### Customer Service EC2 Instance
   - ssh into the instance and install apache2; start apache2
   - create a basic html webpage and php script which creates a webpage in the formats below
-  - Link inputs to SQL Table
+  - ##### Creating your MySQL Database
+  - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
+    - run command: **yum install mariadb-server mariadb**
+    - run command: **systemctl start mariadb**
+    - run command: **systemctl enable mariadb.service**
+    - run command: **mysql_secure_installation**
+    - When asked for root password, set one and remember it for later. Recall your username is "root"
+    - Log in to your MySQL Server: **mysql -u root -p** and enter your password
+    - Create a new database: **mysql> CREATE DATABASE name;**
+    - Switch current database to the one you just made: **CREATE TABLE help_tickets (email VARCHAR(255), issue TEXT);**
+    - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
+      - Whatever credentials you add here should be used in your script
+    - Make sure mysqli is intalled: **yum install php-mysqli**
+  - Link inputs to SQL Table in script
 ```
 Hello! If you are experiencing technical difficulties, have questions about a product, or have any other related troubles or complaints, please call this number 123-456-7890 or submit a help ticket below:
 
