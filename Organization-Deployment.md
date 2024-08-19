@@ -31,9 +31,10 @@
 ![Screenshot (340)](https://github.com/user-attachments/assets/fdb07c5d-c1fd-4395-8bb3-40cefad2b082)
 
 #### Sales EC2 Instance 
-  - ssh into the instance and install and start apache2; 
+  - ssh into the instance and install and start necessary dependenciess
     - **sudo yum install httpd**
     - **sudo systemctl start httpd**
+    - **sudo yum install php**
     - install file editor if not already installed: **sudo yum install nano**
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Tables
