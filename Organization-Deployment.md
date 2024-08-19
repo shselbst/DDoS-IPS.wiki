@@ -83,10 +83,8 @@ Enter billing address [_______]
     - Create a new database: **mysql> CREATE DATABASE name;**
     - Switch current database to the one you just made: **USE name**
     - Create help_ticket table within that database: **CREATE TABLE help_tickets (email VARCHAR(255), issue TEXT);**
-    - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
+    - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.\* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
       - Whatever credentials you add here should be used in your script
-    - Make sure mysqli is intalled: **yum install php-mysqli**
-  - Link inputs to SQL Table in script
 ```
 Hello! If you are experiencing technical difficulties, have questions about a product, or have any other related troubles or complaints, please call this number 123-456-7890 or submit a help ticket below:
 
