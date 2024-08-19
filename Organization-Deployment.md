@@ -73,6 +73,7 @@ Enter billing address [_______]
   - create a basic html webpage and php script which creates a webpage in the formats below
   - ##### Creating your MySQL Database
   - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
+    - run command: **yum install php-mysqlnd**
     - run command: **yum install mariadb-server mariadb**
     - run command: **systemctl start mariadb**
     - run command: **systemctl enable mariadb.service**
