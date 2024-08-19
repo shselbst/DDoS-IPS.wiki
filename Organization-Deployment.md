@@ -27,8 +27,14 @@
 - Create a new ".pem" key pair for this organization and save it on your admin windows machine (if you're on a windows OS, simply copy and pasting the file works; otherwise you may try something like [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html)
 - In network settings of each instance, change the vpc to the vpc created earlier
   - assign each instance to the external vpc subnet
+  - make sure to check the box "Auto-assign public IP"
+![Screenshot (340)](https://github.com/user-attachments/assets/fdb07c5d-c1fd-4395-8bb3-40cefad2b082)
+
 #### Sales EC2 Instance 
-  - ssh into the instance and install apache2; start apache2
+  - ssh into the instance and install and start apache2; 
+    - **sudo yum install httpd**
+    - **sudo systemctl start httpd**
+    - install file editor if not already installed: **sudo yum install nano**
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Tables
   - ~~Add IAM role to allow S3FullAccess so we can interact with our S3 bucket~~
