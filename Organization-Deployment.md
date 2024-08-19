@@ -31,7 +31,9 @@
   - ssh into the instance and install apache2; start apache2
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Tables
-  - Upload SQL table to sale S3 bucket
+  - ~~Add IAM role to allow S3FullAccess so we can interact with our S3 bucket~~
+    - ~~Upload SQL table to sale S3 bucket~~
+    - Unable to complete the above steps due to limited Vocareum access
 
 ``` 
 Welcome to StoreName! See our wonderful products!
