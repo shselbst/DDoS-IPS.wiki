@@ -76,6 +76,18 @@ Describe the issue here [____]
 - Allow ssh from internal subnet CIDR
 - Allow HTTP and HTTPS from all IPs
 ## Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
+### Marketing
+#### This bucket contains information which is already public, so we will be allowing public read access in order to display images
+  - Create Bucket
+  - Enable ACLs
+    - Keep "Bucket owner preferred" ![Screenshot (338)](https://github.com/user-attachments/assets/be05ae37-4013-4aca-a151-b6fd5791347b)
+  - In the "Block Public Access" Settings, check only "Block public access to buckets and objects granted through new access control lists (ACLs)" and "Block public access to buckets and objects granted through new public bucket or access point policies"
+![Screenshot (337)](https://github.com/user-attachments/assets/fb8ebbc8-4a89-46e6-9f52-13fe557bc720)
+  - Utilize Server-side encryption with Amazon S3 managed Keys
+  - Enable Bucket Versioning
+  - Add in promotional materials
+    - When adding to this bucket, make sure to check "Grant public-read access" in the ACL section 
+![Screenshot (339)](https://github.com/user-attachments/assets/1143fc5d-8516-4606-ad38-95c3f0227b5c)
 ### HR and Management
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
@@ -83,21 +95,6 @@ Describe the issue here [____]
   - Enable Bucket Versioning
   - Add in employee documents and sql table with information
   - Save EC2 ssh keys here
-### Marketing
-#### This bucket contains information which is already public, so we will be allowing public read access in order to display images
-  - Create Bucket
-  - Enable ACLs
-    - Keep "Bucket owner preferred"
-  - In the "Block Public Access" Settings, check only "Block public access to buckets and objects granted through new access control lists (ACLs)" and "Block public access to buckets and objects granted through new public bucket or access point policies"
-![Screenshot (337)](https://github.com/user-attachments/assets/fb8ebbc8-4a89-46e6-9f52-13fe557bc720)
-  - Utilize Server-side encryption with Amazon S3 managed Keys
-![Screenshot (338)](https://github.com/user-attachments/assets/be05ae37-4013-4aca-a151-b6fd5791347b)
-
-  - Enable Bucket Versioning
-  - Add in promotional materials
-    - When adding to this bucket, make sure to check "Grant public-read access" in the ACL section 
-![Screenshot (339)](https://github.com/user-attachments/assets/1143fc5d-8516-4606-ad38-95c3f0227b5c)
-
 ### Sales
   - Create Bucket
   - Limit Public access with IAM Analyzer for S3
