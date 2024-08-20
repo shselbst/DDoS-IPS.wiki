@@ -15,7 +15,10 @@
 ### Create and deploy a Windows instance using your personal key-pair. This will serve as the admin desktop through which you ssh into other instances
   - Launch this instance in the internal subnet of your VPC
 ![Screenshot (333)](https://github.com/user-attachments/assets/63095a27-a0ce-4578-84f0-b0e8a42c1497)
-  - create a new internal security group that allows rdp only from your local IP
+  - create a new internal security group that allows
+    - rdp only from your local IP
+    - all traffic from VPC Subnet External CIDR block
+
 ![Screenshot (331)](https://github.com/user-attachments/assets/d3826e41-2e18-4c75-9cc5-7558a442a7ad)
   - right-click on your new windows instance the EC2 Running instances dashboard
     - In the security tab, click on "Get Windows Password" 
@@ -31,7 +34,7 @@
 ![Screenshot (340)](https://github.com/user-attachments/assets/fdb07c5d-c1fd-4395-8bb3-40cefad2b082)
 
 #### Sales EC2 Instance 
-  - ssh into the instance and install and start necessary dependenciess
+  - ssh into the instance and install and start necessary dependencies
     - **sudo yum install httpd**
     - **sudo systemctl start httpd**
     - **sudo yum install php**
@@ -94,7 +97,7 @@ Email address: [____]
 Describe the issue here [____]
 [Submit]
 ```
-## Create and connect a security group for the EC2 Instances
+## Create and connect an external security group for the EC2 Instances
 - Allow ssh from internal subnet CIDR
 - Allow HTTP and HTTPS from all IPs
 ## Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
@@ -121,8 +124,14 @@ Describe the issue here [____]
   - Enable Bucket Versioning
   - Add in employee documents and sql table with information
   - Save EC2 ssh keys here
-### Sales
-  - Create Bucket
+## Set up sales inventory and records
+  - Create a new redhat EC2 Instance
+    - use the key-pair login from the above EC2 instances
+    - in network settings
+      - associate with the organization's VPC and its internal subnet
+      - enable public IP
+      - Use your internal security group
+<img width="451" alt="image" src="https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07">
   - Limit Public access with IAM Analyzer for S3
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
