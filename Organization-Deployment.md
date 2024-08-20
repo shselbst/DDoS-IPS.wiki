@@ -116,7 +116,7 @@ Describe the issue here [____]
       - [Image3](https://55-org-marketing1.s3.amazonaws.com/telescope3.jpeg)
 ### HR and Management
   - Create Bucket
-  - Limit Public access with IAM Analyzer for S3
+  - Block all public access
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
   - Add in employee documents and sql table with information
