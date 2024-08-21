@@ -1,0 +1,24 @@
+# This page displays successful function of the features of the organization deployed for testing of the security solution
+
+## Navigating and using the organization's web page: 
+### Home-page: 
+[Home Page Screenshot](https://github.com/user-attachments/assets/c3674bdb-fe31-4603-b770-6b6cbb6f13f2)
+### Go To Customer Service:
+[Customer Service Screenshot](https://github.com/user-attachments/assets/cb6376e4-3448-49bb-b98a-3eaf70149610)
+#### Submitting a ticket
+- [Ticket to Submit](https://github.com/user-attachments/assets/d0333385-8c6d-4913-8d0c-2568e850152e)
+- [Ticket was submitted](https://github.com/user-attachments/assets/fc2c3acd-f7de-4feb-8ca4-b5f94c27f924)
+- [Ticket Stored in Database](https://github.com/user-attachments/assets/74616831-d504-472e-a95c-6e13c867d3d3)
+### Go to Sales:
+[Sales Page](https://github.com/user-attachments/assets/2119b12b-b19f-4483-a656-254f02e758fe)
+#### Selecting an item:
+- [Item and Quantity Selected](https://github.com/user-attachments/assets/ddf501cf-5bc4-4df4-967d-195f20e20744)
+- **MORE TO ADD ONCE FIXED**
+
+
+
+
+
+
+
+
