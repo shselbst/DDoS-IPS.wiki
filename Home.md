@@ -8,4 +8,4 @@
 
 * See [Organization Deployment Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Deployment) for information on how to deploy the example organization
 
-* See [Organization Functionality Testing Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing)
+* See [Organization Functionality Testing Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing) for information on what interaction with and within the organization looks like
