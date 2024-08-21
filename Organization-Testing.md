@@ -24,6 +24,15 @@
   - [Telescope2](https://55-org-marketing1.s3.amazonaws.com/telescope2.jpeg)
   - [Telescope3](https://55-org-marketing1.s3.amazonaws.com/telescope3.jpeg)
   - [Logo](https://55-org-marketing1.s3.amazonaws.com/telescopelogo.jpg)
+## HR & Marketing Bucket
+### All materials are present and inaccessible via URL:
+- [Items in Bucket](https://github.com/user-attachments/assets/64f70dbc-74f5-4a46-b361-ca51eafdd6fd)
+- Items are inaccessible via URL:
+  - [Resume1](https://55-org-hr-and-management.s3.amazonaws.com/applicant_resumes/Resume1.pdf)
+  - [Resume2](https://55-org-hr-and-management.s3.amazonaws.com/applicant_resumes/Resume2.pdf)
+  - [Resume3](https://55-org-hr-and-management.s3.amazonaws.com/applicant_resumes/Resume3.pdf)
+
+
 
 
 
