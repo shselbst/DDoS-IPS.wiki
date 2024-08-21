@@ -41,6 +41,15 @@
 - [SSH into Sales & Customer Service Instance with successful "ls"](https://github.com/user-attachments/assets/4c4d48c3-14fa-4f1e-b265-019433431cf5)
 ### Able to SSH into EC2 Instance located in the internal subnet using private IP
 - [SSH into Inventory and Sales Instance with successful description of inventory database](https://github.com/user-attachments/assets/bd7aa114-ad75-4f20-89f8-be3e8a148919)
+### Successful Communication from External to External Subnet
+- [Successful Pings](https://github.com/user-attachments/assets/bd660869-fd10-4ad5-a8ec-f7f29ef35bd5)
+
+## VPC Isolation
+### Unsuccessful communications from IP outside VPC to internal subnet: [image](https://github.com/user-attachments/assets/daf6d55d-1b49-4da9-a6de-458202dc2dc7)
+### Successful communications to public IP of Instance within external subnet from IP outside VPC: [image](https://github.com/user-attachments/assets/8f107123-2251-47bc-b7c3-ba4f46ee4f01)
+
+
+
 
 
 
