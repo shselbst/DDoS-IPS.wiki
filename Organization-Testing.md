@@ -33,6 +33,16 @@
   - [Resume3](https://55-org-hr-and-management.s3.amazonaws.com/applicant_resumes/Resume3.pdf)
 
 
+## Admin EC2 Instance Located on Internal Subnet
+### Successful RDP from local machine
+- Logging in: [image](https://github.com/user-attachments/assets/ef9d4022-b97a-4703-a945-b2aadbd234ae)
+- Successful Log in: [image](https://github.com/user-attachments/assets/1f54d963-3e08-4362-802e-8730f37f7120)
+### Able to SSH into EC2 Instance located in the external subnet using private IP
+- ![SSH into Sales & Customer Service Instance with successful "ls"](https://github.com/user-attachments/assets/4c4d48c3-14fa-4f1e-b265-019433431cf5)
+
+
+
+
 
 
 
