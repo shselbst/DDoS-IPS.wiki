@@ -132,8 +132,9 @@ Describe the issue here [____]
       - enable public IP
       - Use your internal security group
 <img width="451" alt="image" src="https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07">
-
-    - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
+  - Utilize Server-side encryption with Amazon S3 managed Keys
+  - Enable Bucket Versioning
+ - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
       - run command: **yum install php-mysqlnd**
       - run command: **yum install mariadb-server mariadb**
       - run command: **systemctl start mariadb**
@@ -145,11 +146,7 @@ Describe the issue here [____]
       - Switch current database to the one you just made: **USE name**
       - Create sales database: **CREATE TABLE sales (product VARCHAR(255) NOT NULL, quantity INT NOT NULL);**
       - Create inventory database: **CREATE TABLE inventory ( product VARCHAR(255) NOT NULL, quantity INT NOT NULL );**
-
-  - Limit Public access with IAM Analyzer for S3
-  - Utilize Server-side encryption with Amazon S3 managed Keys
-  - Enable Bucket Versioning
-
+        - add relevant information to inventory ex. "INSERT INTO inventory (product, quantity) VALUES ('Telescope1', 100);"
 Identity-based policy in Vocareum disallows creation of RDS and IAM use, so we are unable to perform this step 
 ~~## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)~~
 
