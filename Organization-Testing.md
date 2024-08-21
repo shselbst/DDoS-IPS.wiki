@@ -16,6 +16,19 @@
 - **MORE TO ADD ONCE FIXED**
 
 
+## Promotional Materials bucket
+### All materials are present and available via URL:
+- [Items in Bucket](https://github.com/user-attachments/assets/f5ad311b-54ab-497b-b39e-e27f5e8eb2c8)
+- Items by URL
+  - [Telescope1](https://55-org-marketing1.s3.amazonaws.com/telescope1.jpeg)
+  - [Telescope2](https://55-org-marketing1.s3.amazonaws.com/telescope2.jpeg)
+  - [Telescope3](https://55-org-marketing1.s3.amazonaws.com/telescope3.jpeg)
+  - [Logo](https://55-org-marketing1.s3.amazonaws.com/telescopelogo.jpg)
+
+
+
+
+
 
 
 
