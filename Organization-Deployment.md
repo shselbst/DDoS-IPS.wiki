@@ -108,8 +108,8 @@
       - associate with the organization's VPC and its internal subnet
       - enable public IP
       - Use your internal security group
-![group]("https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07")
-  - Utilize Server-side encryption with Amazon S3 managed Keys
+![group](https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07")
+  - Utilize Server-side encryption with Amazon S3 managed Key
   - Enable Bucket Versioning
  - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
       - run command: **yum install php-mysqlnd**
