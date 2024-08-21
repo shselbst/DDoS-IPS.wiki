@@ -13,7 +13,9 @@
 [Sales Page](https://github.com/user-attachments/assets/2119b12b-b19f-4483-a656-254f02e758fe)
 #### Selecting an item:
 - [Item and Quantity Selected](https://github.com/user-attachments/assets/ddf501cf-5bc4-4df4-967d-195f20e20744)
-- **MORE TO ADD ONCE FIXED**
+- [Order-processing screen](https://github.com/user-attachments/assets/c0523580-e554-4872-9a89-34feb633a5c9)
+- Order confirmation screen is currently not in service due to issues connecting with the internal database; these issues have been discussed with the professor, and he is okay with just showing that there is some communication between this instance and the host of the database as seen below
+
 
 
 ## Promotional Materials bucket
