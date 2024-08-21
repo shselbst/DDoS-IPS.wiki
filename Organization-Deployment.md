@@ -25,55 +25,29 @@
     - Upload the personal key-pair you associated it to earlier to decrypt the windows password and save it somewhere secure on your local machine
 ![Screenshot (332)](https://github.com/user-attachments/assets/1982c292-bb64-49c8-8ed0-8165b4f2732e)
 
-### Create and Deploy redhat [EC2 Instances](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
-- Note: when SSH-ing into these instances, you will use their private IPs, not their public
+### Create and Deploy a redhat [EC2 Instance](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#Home:)
+- Note: when SSH-ing into this instance, you will use its private IP, not its public
 - Create a new ".pem" key pair for this organization and save it on your admin windows machine (if you're on a windows OS, simply copy and pasting the file works; otherwise you may try something like [scp](https://www.man7.org/linux/man-pages/man1/scp.1.html)
-- In network settings of each instance, change the vpc to the vpc created earlier
-  - assign each instance to the external vpc subnet
+- In network settings of the instance, change the vpc to the vpc created earlier
+  - assign to the external vpc subnet
   - make sure to check the box "Auto-assign public IP"
 ![Screenshot (340)](https://github.com/user-attachments/assets/fdb07c5d-c1fd-4395-8bb3-40cefad2b082)
 
 #### Sales EC2 Instance 
-  - ssh into the instance and install and start necessary dependencies
-    - **sudo yum install httpd**
-    - **sudo systemctl start httpd**
-    - **sudo yum install php**
-    - install file editor if not already installed: **sudo yum install nano**
+ 
   - create a basic html webpage and php script which creates a webpage in the formats below
   - Link inputs to SQL Tables
   - ~~Add IAM role to allow S3FullAccess so we can interact with our S3 bucket~~
     - ~~Upload SQL table to sale S3 bucket~~
     - Unable to complete the above steps due to limited Vocareum access
 
-``` 
-Welcome to StoreName! See our wonderful products!
 
-Product1
-Image of Product1
-
-Product2 
-Image of Product2
-
-...
-
-Which product would you like? [______]
-How many would you like? [______]
-[Submit]
-```
-- Clicking submit should lead you to a page formatted like the following
-```
-Congrats on purchasing ProductN!
-Image of ProductN
-
-Enter shipping address [______]
-Enter Credit Card Number [______]
-Enter Card Expiration Date [_______]
-Enter Card Security Numbers [______]
-Enter billing address [_______]
-[Submit]
-```
-#### Customer Service EC2 Instance
-  - ssh into the instance and install apache2; start apache2
+#### Sales and Customer Service EC2 Instance
+  -  - ssh into the instance and install and start necessary dependencies
+    - **sudo yum install httpd**
+    - **sudo systemctl start httpd**
+    - **sudo yum install php**
+    - install file editor if not already installed: **sudo yum install nano**
   - create a basic html webpage and php script which creates a webpage in the formats below
   - ##### Creating your MySQL Database
   - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
@@ -89,15 +63,19 @@ Enter billing address [_______]
     - Create help_ticket table within that database: **CREATE TABLE help_tickets (email VARCHAR(255), issue TEXT);**
     - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.\* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
       - Whatever credentials you add here should be used in your script
-```
-Hello! If you are experiencing technical difficulties, have questions about a product, or have any other related troubles or complaints, please call this number 123-456-7890 or submit a help ticket below:
-
-Help ticket:
-Email address: [____]
-Describe the issue here [____]
-[Submit]
-```
-## Create and connect an external security group for the EC2 Instances
+##### Scripts Used in the Sales and Customer Service Ec2 Instance
+- After running the above commands, change your current directory to "/var/www/html"
+- In this directory, create the following files (there will be lines you have to change from default, like login info)
+  - [customer_service.php](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/customer_service.php)
+  - [index.html](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/index.html)
+  - [make_order.php](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/make_order.php)
+  - [process_order.php](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/process_order.php)
+  - [sales.php](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/sales.php)
+  - [submit_ticket.php](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/submit_ticket.php)
+- Run the command **sudo systemctl restart httpd"
+- Navigate to **http://PUBLIC_IP** to verify function of the website
+  - NOTE: Currently there is trouble logging in to the internal EC2 instance, so the sales pages may not work correctly but the two instances are capable of communication
+## Create and connect an external security group for the EC2 Instance
 - Allow ssh from internal subnet CIDR
 - Allow HTTP and HTTPS from all IPs
 ## Create [S3 Buckets](https://us-east-1.console.aws.amazon.com/s3/buckets?region=us-east-1&region=us-east-1)
@@ -123,7 +101,6 @@ Describe the issue here [____]
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
   - Add in employee documents and sql table with information
-  - Save EC2 ssh keys here
 ## Set up sales inventory and records
   - Create a new redhat EC2 Instance
     - use the key-pair login from the above EC2 instances
@@ -131,7 +108,7 @@ Describe the issue here [____]
       - associate with the organization's VPC and its internal subnet
       - enable public IP
       - Use your internal security group
-<img width="451" alt="image" src="https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07">
+![group]("https://github.com/user-attachments/assets/d88bd5b5-021f-4a0d-a730-54001cbd9c07")
   - Utilize Server-side encryption with Amazon S3 managed Keys
   - Enable Bucket Versioning
  - in the terminal of the EC2 instance, follow the following steps (copied from Lab 7-1)
