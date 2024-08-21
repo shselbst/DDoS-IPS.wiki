@@ -125,8 +125,9 @@
       - Create inventory database: **CREATE TABLE inventory ( product VARCHAR(255) NOT NULL, quantity INT NOT NULL );**
         - add relevant information to inventory ex. "INSERT INTO inventory (product, quantity) VALUES ('Telescope1', 100);"
       - Grant access to another user to integrate into your php: **GRANT ALL PRIVILEGES ON name.\* To 'user'@'localhost' IDENTIFIED BY 'password';** Please change these to more secure, unguessable credentials
-      - Whatever credentials you add here should be used in [this] script **FIX TO LINK TO ACTUAL PROCESS_ORDER.PHP**
+      - Whatever credentials you add here should be used in [this](https://github.com/shselbst/DDoS-IPS/blob/15a25580f2ec643295c67c06250dbbe2bfdc05e5/process_order.php) script 
 Identity-based policy in Vocareum disallows creation of RDS and IAM use, so we are unable to perform this step 
+
 ~~## Set up [Amazon RDS](https://us-east-1.console.aws.amazon.com/rds/home?region=us-east-1#)~~
 
 ~~- Sales~~
