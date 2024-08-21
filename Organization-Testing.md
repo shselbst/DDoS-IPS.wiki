@@ -38,7 +38,10 @@
 - Logging in: [image](https://github.com/user-attachments/assets/ef9d4022-b97a-4703-a945-b2aadbd234ae)
 - Successful Log in: [image](https://github.com/user-attachments/assets/1f54d963-3e08-4362-802e-8730f37f7120)
 ### Able to SSH into EC2 Instance located in the external subnet using private IP
-- ![SSH into Sales & Customer Service Instance with successful "ls"](https://github.com/user-attachments/assets/4c4d48c3-14fa-4f1e-b265-019433431cf5)
+- [SSH into Sales & Customer Service Instance with successful "ls"](https://github.com/user-attachments/assets/4c4d48c3-14fa-4f1e-b265-019433431cf5)
+### Able to SSH into EC2 Instance located in the internal subnet using private IP
+- [SSH into Inventory and Sales Instance with successful description of inventory database](https://github.com/user-attachments/assets/bd7aa114-ad75-4f20-89f8-be3e8a148919)
+
 
 
 
