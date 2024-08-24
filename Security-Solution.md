@@ -75,9 +75,9 @@ We will make use of AWS WAF created in the previous section to introduce a [rate
 ![Screenshot (21)](https://github.com/user-attachments/assets/a1d8c8a9-ac25-4def-805a-332c9a545c0f)
 
 Now execute the same loadtest command from before and observe the output:
-![Screenshot (22)](https://github.com/user-attachments/assets/00da8da9-56b9-447a-b27f-bbfc68b53c35)
-The requests are now blocked (because we just sent 9000 a little bit ago), and thus our rate limiting tool is successful.
+![Screenshot (23)](https://github.com/user-attachments/assets/5c206574-28be-4fa0-9889-34f732de9025)
 
+A majority of requests are now blocked, so our rate-limiting tool is successful.
 
 
 ### XSS
