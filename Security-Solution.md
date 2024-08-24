@@ -20,10 +20,10 @@ Say when we process the 'issue' part of the submission, we limit it to 200 chara
 #### Solution
 
 ### Botnet Attack
-A botnet attack is a type of Distributed Denial of Service attack in which an attacker recruits a network of "zombies," or systems that the attacker has gained control of in such a way that they may coordinate those systems to generate an inordinate amount of traffic to a web server. The botnet devices will often continue to operate as normal for month until they are "awakened" and begin sending high rates of requests to a singular web server or a group of webservers owned by the target. This overwhelms the web server, either causing it to crash or taking up so much space that those who are not in the botnet (actual users) can no longer access the site. This could also be used to submit an overwhelming amount of fake help tickets or sales, drowning out our actual users and rendering our data useless.
+A botnet attack is a type of Distributed Denial of Service attack in which an attacker recruits a network of "zombies," or systems that the attacker has gained control of in such a way that they may coordinate those systems to generate an inordinate amount of traffic to a web server. The botnet devices will often continue to operate as normal for month until they are "awakened" and begin sending high rates of requests to a singular web server or a group of webservers owned by the target. This overwhelms the web server, either causing it to crash or taking up so much space that those who are not in the botnet (actual users) can no longer access the site. This could also be used to submit an overwhelming amount of fake help tickets or sales, drowning out our actual users and rendering our data useless. When we are overwhelmed by an amount of requests, that is called [resource exhaustion](https://docs.google.com/presentation/d/1ZrCdqAZtqnohtQdpQ-lpZy753lCltf2LOXTIXIOLQ_E/edit#slide=id.g2eb54699701_0_10).
 
 #### Solution  
-The goal of this solution is going to be to make sure that anyone who visits our site is an actual user and to prevent unwanted traffic. We will do this by setting up a Captcha System through AWS WAF which will require all users pass through a Captcha before actually getting to our website. Thus, connections without a human entity behind them will fail to reach our site and input poor data or overwhelm it. 
+The goal of this solution is going to be to make sure that anyone who visits our site is an actual user and to prevent unwanted traffic. We will do this by setting up a Captcha System through AWS WAF which will require all users pass through a Captcha before actually getting to our website. Thus, connections without a human entity behind them will fail to reach our site and input poor data or overwhelm it. W
 
 1. We first set up our Web Application Firewall Access Control List as shown [here](https://github.com/shselbst/DDoS-IPS/wiki/Setting-up-Web-Application-Firewall-for-Your-EC2-Instance) 
 2. Navigate to the Rules tab of your Web ACL
@@ -41,13 +41,44 @@ The goal of this solution is going to be to make sure that anyone who visits our
 10. If we try to visit the website through the load balancer's DNS name now, we will have to pass a CAPTCHA to use the website.
 ![Screenshot (17)](https://github.com/user-attachments/assets/c5546e7e-d34e-4552-9dc6-25abea53e23f)
 
-### DOS from singular IP
-Denial of Service from a single IP address
-#### Solution
+### [Spoofing Attack](https://www.cloudflare.com/learning/ddos/glossary/ip-spoofing/)
+Spoofing attacks are a type of Denial of Service attack in which an attacker sends web packets to a server, but instead of putting their IP address into the packet source information, they put a victim's IP address. The attacker sends a ton of web packets to the server, which when they are responded to get sent to the victim's IP, overloading their system and either causing it to crash or prevent it from receiving other requests.
 
-### Spoofing Attack
 #### Amplification Attack
+An amplification attack is a type of spoofing attack that refers to a specific type of request-response relationship. Here we are looking at a small request which generates a large answer. This could be something as simple as requesting a massive file located in the server and sending thousands of responses to the victim's IP containing this huge amount of information. This will quickly overwhelm the victim and use up all of their bandwidth, known as [bandwidth exhaustion](https://docs.google.com/presentation/d/1ZrCdqAZtqnohtQdpQ-lpZy753lCltf2LOXTIXIOLQ_E/edit#slide=id.g2eb54699701_0_10).
+
+
 #### Solution for Spoofing & Amplification
+In the case of Spoofing and Amplification attacks, the malicious responses are typically coming from one or just a handful of servers. We cannot prevent the malicious requests to some other server from being made, but we can limit the responses we receive -- or at least how quickly we receive them. By limiting the amount or frequency of packets sent to our web server, we can spread out the huge amounts of data we receive into a manageable time frame. 
+
+Let us examine the behavior of our website before implementing our solution. 
+You may have to disable the earlier CAPTCHA rule by temporarily changing it's action from 'block' to 'count'.
+
+We will be using the ["loadtest"](https://www.youtube.com/watch?v=giom15lKzJ8) tool to simulate a DoS attack like Spoofing and Amplification. 
+1. In the termminal of an ec2 instance, download npm **sudo yum install npm**
+2. Install loadtest **sudo npm install -g loadtest**
+3. execute the following, replacing DNS_NAME with the DNS name of your load balancer **loadtest -n 9000 -c 1 --rps 200 http://DNS_NAME**
+
+This command sends 9000 requests one time at a rate of 200 requests per second and gives a report of responses to those requests as well as latency. 
+Executing the above command should give us an output like this:
+![Screenshot (20)](https://github.com/user-attachments/assets/4670c12b-dd67-4c47-9588-38a3f44dc7a0)
+Observe that there are 0 Errors, meaning that all requests were successful connections
+
+We will make use of AWS WAF created in the previous section to introduce a [rate-limiting](https://developers.cloudflare.com/learning-paths/application-security/rate-limiting/features/) rule.
+1. Navigate to the Rules tab of your Web ACL
+2. Click Add rule and create your own rule 
+![Screenshot (15)](https://github.com/user-attachments/assets/5c2fb9cb-3d94-4b34-aec6-78f0fe0327b8)
+3. Name rule something like "rate_limit_all"
+4. Select "Rate-based rule"
+5. Set your rate limit to 200 and your evaluation window to 2 minutes. 
+6. Keep all other settings at default. 
+![Screenshot (21)](https://github.com/user-attachments/assets/a1d8c8a9-ac25-4def-805a-332c9a545c0f)
+
+Now execute the same loadtest command from before and observe the output:
+![Screenshot (22)](https://github.com/user-attachments/assets/00da8da9-56b9-447a-b27f-bbfc68b53c35)
+The requests are now blocked (because we just sent 9000 a little bit ago), and thus our rate limiting tool is successful.
+
+
 
 ### XSS
 #### Reflected XSS
