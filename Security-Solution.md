@@ -80,9 +80,25 @@ Now execute the same loadtest command from before and observe the output:
 A majority of requests are now blocked, so our rate-limiting tool is successful.
 
 
-### XSS
+### [XSS](https://docs.google.com/presentation/d/1awG3jlmGXnlFzdvuZ_F1Wnpfr5xFRzs7bIF-HGEICF4/edit#slide=id.g2f0e52b97e6_0_458)
+Cross-site scripting is a type of web application exploit in which an attacker injects malicious code into an otherwise trustworthy website, typically so that it executes on another user's machine. Any part of a web server with user-input that is not validated or normalized is at risk to these attacks.
+There are two types of XSS or cross-site scripting: reflected and stored. Reflected XSS executes and appears immediately after it is submitted. This could be as simple as an alert appearing on the user's screen or redirecting them to a malicious site. For the purposes of this project, we will use reflected XSS on our self rather than a different end user. Stored XSS is javascript stored in a database such that it executes when that item is retrieved from the database. 
 #### Reflected XSS
+In this case, we will be using the below javascript enclosed in html <script> tags to redirect the user to this site. On the submission page, php script [here](https://github.com/shselbst/DDoS-IPS/blob/main/submit_ticket.php) displays the user's email back to them, but it does not validate that field at all, so we can enter some javascript in the email field as shown below.
+```
+<script>window.location.href = 'https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution';</script>
+```
+![Screenshot (24)](https://github.com/user-attachments/assets/5f713898-38c0-49d0-bfef-14140c7e7fbd)
+
+It is difficult to show here, but when the user presses submit, they see the submitted ticket screen for a brief second before being redirected to this page.
 ##### Solution
+The solution for this is incredibly simple and can be done in less than one line of code. The method [htmlspechialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) takes some string as a parameter and replaces all instances of html significant characters like "<" and ">" with HTML entities, or string representations of these characters. Thus, our script above won't actually be rendered as javascript since the "<" and ">" will not be picked up by the HTML. 
+
+We replace this line in submit_ticket.php 
+```php
+$email = $_POST['email'];
+```
+
 #### Stored XSS
 ##### Solution
 
