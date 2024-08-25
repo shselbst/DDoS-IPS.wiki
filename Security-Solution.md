@@ -121,7 +121,7 @@ Just like before it is a bit difficult to show, but since this javascript in "<s
 
 
 ##### Solution
-
+To solve this issue, we must first delete all entries in the table which have this javascript in the issue
 ### Breach of Confidentiality of Financial Info
 #### Breach at Rest
 ##### Solution
