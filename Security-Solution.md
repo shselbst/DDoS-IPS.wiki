@@ -121,7 +121,29 @@ Just like before it is a bit difficult to show, but since this javascript in "<s
 
 
 ##### Solution
-To solve this issue, we must first delete all entries in the table which have this javascript in the issue
+To solve this issue, we must do the same as with the reflected XSS solution and add **htmlspecialchars** around all places in which we grab this variable from the POST superglobal array.
+
+```
+ $issue = $_POST['issue'];
+```
+Becomes
+```
+ $issue = htmlspecialchars($_POST['issue']);
+```
+and 
+```
+ echo "<br />".$row['issue']."<br />";
+```
+Becomes
+```
+ echo "<br />".htmlspecialchars($row['issue'])."<br />";
+```
+
+Now, when we submit new tickets, we see the following page:
+![Screenshot (30)](https://github.com/user-attachments/assets/dd765949-6b81-483a-b8fb-dc544eda2998)
+
+Thus, our solution works.
+
 ### Breach of Confidentiality of Financial Info
 #### Breach at Rest
 ##### Solution
