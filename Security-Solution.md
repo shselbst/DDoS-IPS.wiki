@@ -316,10 +316,3 @@ We can also use the WAF we created earlier to implement an anti-xss rule.
 6. Finish creating your rule
 
 This should now block most requests to the web server which may contain XSS attempts.
-
-
-### Breach of Confidentiality of Financial Info
-#### Breach at Rest
-##### Solution
-#### Breach in Transit 
-##### Solution
