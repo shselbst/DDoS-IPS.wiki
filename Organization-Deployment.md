@@ -18,6 +18,8 @@
   - create a new internal security group that allows
     - rdp only from your local IP
     - all traffic from VPC Subnet External CIDR block
+    - this is not included in the photo, but also allow Custom TCP on Port 3306 for MySQL
+
 
 ![Screenshot (331)](https://github.com/user-attachments/assets/d3826e41-2e18-4c75-9cc5-7558a442a7ad)
   - right-click on your new windows instance the EC2 Running instances dashboard
