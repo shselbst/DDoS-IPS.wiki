@@ -83,6 +83,117 @@ A majority of requests are now blocked, so our rate-limiting tool is successful.
 ### [XSS](https://docs.google.com/presentation/d/1awG3jlmGXnlFzdvuZ_F1Wnpfr5xFRzs7bIF-HGEICF4/edit#slide=id.g2f0e52b97e6_0_458)
 Cross-site scripting is a type of web application exploit in which an attacker injects malicious code into an otherwise trustworthy website, typically so that it executes on another user's machine. Any part of a web server with user-input that is not validated or normalized is at risk to these attacks.
 There are two types of XSS or cross-site scripting: reflected and stored. Reflected XSS executes and appears immediately after it is submitted. This could be as simple as an alert appearing on the user's screen or redirecting them to a malicious site. For the purposes of this project, we will use reflected XSS on our self rather than a different end user. Stored XSS is javascript stored in a database such that it executes when that item is retrieved from the database. 
+
+
+#### XSS Solution Installation
+For the purposes of creating a solution for XSS, we will be using a bash script executed in the terminal to alter .php files. It surrounds all user-inputs which are not correctly normalized with **htmlspecialchars** which will prevent scripts from being stored in a way understandable to html.
+I struggled to generalize this script to get more than just $_POST calls, but it eventually got there after a couple hours of consistent fiddling.
+
+1. In your EC2 instance on which your web server is hosted, cd into **/var/www/html**
+2. Run **sudo touch xss_sol.sh**
+3. Now alter that file to contain the bash script located [here](https://github.com/shselbst/DDoS-IPS/blob/main/xss_sol.sh)
+4. Run **sudo chmod +x xss_sol.sh** to allow the file to execute
+5. For each .php file you want to correctly validate, run the following command **sudo ./xss_sol.sh input_file.php output_file.php** where the input file is the php you are normalizing and the output file is the file which will contained the normalized version. These can be the same file if you would like.
+
+Example: 
+Say we have the following file, an unprotected early version of submit_ticket.php:
+```
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <h1>Thank You!</h1>
+    <p>Your help ticket has been submitted.</p>
+    <?php
+    // Database connection info
+    $servername = 'localhost'; // who is hosting the sql server
+    $username = "otherUser";        // MariaDB username
+    $password = "other";      // MariaDB password
+    $dbname = "org";          // name of database we are using
+
+    // connect to database
+    $conn = new mysqli('localhost', $username, $password, $dbname);
+
+
+        // if they sent a post request (used the form)
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        // grab email and described issue
+        $email = $_POST['email'];
+        $issue = $_POST['issue'];
+
+        // let the customer know we will get back to them
+        echo "<p>A customer service agent will reach out to you at $email soon</p>";
+
+        # add information to database
+        $sql = "INSERT INTO help_tickets (email, issue) VALUES ('$email', '$issue')";
+        $conn->query($sql);
+
+    } else {
+    echo "<p>Request method is not POST.</p>";
+}
+
+    // close connection to database
+    $conn->close();
+    ?>
+
+    <p><a href="customer_service.php">Submit another ticket</a></p>
+    <p><a href="index.html">Back to Home</a></p>
+</body>
+</html>
+```
+Notice how when it grabs from POST it does not validate. If we run this through our script, it outputs:
+```
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <h1>Thank You!</h1>
+    <p>Your help ticket has been submitted.</p>
+
+    <?php
+
+
+
+    // Database connection info
+    $servername = 'localhost'; // who is hosting the sql server
+    $username = "otherUser";        // MariaDB username
+    $password = "other";      // MariaDB password
+    $dbname = "org";          // name of database we are using
+
+    // connect to database
+    $conn = new mysqli('localhost', $username, $password, $dbname);
+
+
+        // if they sent a post request (used the form)
+    if (htmlspecialchars($_SERVER["REQUEST_METHOD"]) == "POST") {
+        // grab email and described issue
+        $email = htmlspecialchars($_POST['email']);
+        $issue = htmlspecialchars($_POST['issue']);
+
+        // let the customer know we will get back to them
+        echo "<p>A customer service agent will reach out to you at $email soon</p>";
+
+        # add information to database
+        $sql = "INSERT INTO help_tickets (email, issue) VALUES ('$email', '$issue')";
+        $conn->query($sql);
+
+    } else {
+    echo "<p>Request method is not POST.</p>";
+}
+
+    // close connection to database
+    $conn->close();
+    ?>
+
+    <p><a href="customer_service.php">Submit another ticket</a></p>
+    <p><a href="index.html">Back to Home</a></p>
+</body>
+</html>
+```
+This script, as you will see below is now more resistant to XSS attacks when put through this solution script.
+
 #### Reflected XSS
 In this case, we will be using the below javascript enclosed in html <script> tags to redirect the user to this site. On the submission page, php script [here](https://github.com/shselbst/DDoS-IPS/blob/main/submit_ticket.php) displays the user's email back to them, but it does not validate that field at all, so we can enter some javascript in the email field as shown below.
 ```html
@@ -92,7 +203,7 @@ In this case, we will be using the below javascript enclosed in html <script> ta
 
 It is difficult to show here, but when the user presses submit, they see the submitted ticket screen for a brief second before being redirected to this page.
 ##### Solution
-The solution for this is incredibly simple and can be done in less than one line of code. The method [htmlspechialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) takes some string as a parameter and replaces all instances of html significant characters like "<" and ">" with HTML entities, or string representations of these characters. Thus, our script above won't actually be rendered as javascript since the "<" and ">" will not be picked up by the HTML. 
+The solution for this is incredibly simple and can be done in less than one line of code. The method [htmlspechialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) takes some string as a parameter and replaces all instances of html significant characters like "<" and ">" with HTML entities, or string representations of these characters. Thus, our script above won't actually be rendered as javascript since the "<" and ">" will not be picked up by the HTML.  We do this via the previously mentioned script.
 
 We replace this line in submit_ticket.php 
 ```php
@@ -121,7 +232,7 @@ Just like before it is a bit difficult to show, but since this javascript in "<s
 
 
 ##### Solution
-To solve this issue, we must do the same as with the reflected XSS solution and add **htmlspecialchars** around all places in which we grab this variable from the POST superglobal array.
+To solve this issue, we must do the same as with the reflected XSS solution and add **htmlspecialchars** around all places in which we grab this variable from the POST superglobal array. We do this via the earlier script. 
 
 ```
  $issue = $_POST['issue'];
