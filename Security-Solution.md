@@ -98,6 +98,11 @@ We replace this line in submit_ticket.php
 ```php
 $email = $_POST['email'];
 ```
+```php
+$email = htmlspecialchars($_POST['email']);
+```
+Now instead of being redirected we see the following on the next page:
+![Screenshot (26)](https://github.com/user-attachments/assets/f40f2e6d-b685-4891-93f8-cfe561c69dc0)
 
 #### Stored XSS
 ##### Solution
