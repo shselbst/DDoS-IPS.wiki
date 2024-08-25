@@ -144,6 +144,9 @@ Now, when we submit new tickets, we see the following page:
 
 Thus, our solution works.
 
+#### Further XSS protection: 
+We can also 
+
 ### Breach of Confidentiality of Financial Info
 #### Breach at Rest
 ##### Solution
