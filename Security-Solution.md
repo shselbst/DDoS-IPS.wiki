@@ -316,3 +316,9 @@ We can also use the WAF we created earlier to implement an anti-xss rule.
 6. Finish creating your rule
 
 This should now block most requests to the web server which may contain XSS attempts.
+
+### Other Solutions
+There are parts of this organization configured in the [organization deployment](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Deployment) stage of this project which are not covered here. Proof of their functionality typically can be found in the [organization testing](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing) page or even in the troubleshooting section of the [README.md](https://github.com/shselbst/DDoS-IPS/blob/main/README.md) page. 
+
+The purpose of these solutions can be found in the "Features" Section of the Wiki [Home page](https://github.com/shselbst/DDoS-IPS/wiki)
+
