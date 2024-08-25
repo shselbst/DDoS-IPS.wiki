@@ -31,9 +31,41 @@ $sql2 =  "SELECT shipping_address FROM orders WHERE cc_number = '$cc_number'";
 ```
 If we instead of putting our actual credit card number in the table, put part of an SQL query, we can alter our output. 
 ```
+sumnum' OR '2'='2
 ```
+![Screenshot (34)](https://github.com/user-attachments/assets/32d7234d-c63b-46f4-bb12-ef8584ddca61)
+which turns our original query into the following when our variable $cc_number is evaluated: 
+```SQL
+$sql2 =  "SELECT shipping_address FROM orders WHERE cc_number = 'sumnum' OR '2'='2'";
+```
+This retrieves *all* records of shipping addresses from the table but since the php only grabs whatever is in the first row of the table, we will see the first address entered which was:
+![Screenshot (35)](https://github.com/user-attachments/assets/d9ec88cc-2ffa-4b02-a973-1c7b86747bcb)
+
+This is obviously dangerous as anyone could then see your address if you ordered from the website.
 
 #### Solution
+There are two solutions to this issue, but only one can be counted as a post-production solution.
+
+The first and obvious solution is to use prepared statements. What these do is prevent the injected SQL to just be tacked on at the end of the query and instead add it later as a variable value, meaning our credit card number would have been registered as "sumnum' OR '2'='2" without changing the query. 
+There is no easy way within the scope of this project to create a solution which converts bare SQL queries into prepared statements, so we will focus on using AWS WAF which can help defend our system even without prepared statements (but you should add them still for defense in depth). I encourage you to look into [prepared statements](https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html) for future coding endeavors. 
+
+[AWS WAF Rule for SQL Injection](https://www.youtube.com/watch?v=dgRrW3X35Hk): 
+1. We first set up our Web Application Firewall Access Control List as shown [here](https://github.com/shselbst/DDoS-IPS/wiki/Setting-up-Web-Application-Firewall-for-Your-EC2-Instance) 
+2. Navigate to the Rules tab of your Web ACL
+3. Click Add rule and click "Add managed rule group"
+![Screenshot (36)](https://github.com/user-attachments/assets/322b4957-17c4-4fbd-ba5d-1121d5c94e10)
+4. Select the drop down "AWS managed rule groups"
+5. Scroll down until you see "SQL Database" and select "Add to web ACL" and "Edit"
+![Screenshot (37)](https://github.com/user-attachments/assets/ae24278b-4a8b-4821-bd68-96da56b67213)
+6. In "SQL Database Rules", override all rule actions to "Override to Block"
+![Screenshot (38)](https://github.com/user-attachments/assets/8845e1b4-5d6a-43c4-8338-737ee5c704e4)
+7. Leave all other settings default, click "Save Rule", and then "Add Rules"
+
+Now let us try the SQL injection attack again. 
+![Screenshot (39)](https://github.com/user-attachments/assets/96e5233f-5adf-49ce-b238-6c48d5987efe)
+Instead of seeing an address on the next page, we now get 
+![Screenshot (40)](https://github.com/user-attachments/assets/9790d31c-2586-4f1e-ac2d-10f11d2b3465)
+This is because the AWS WAF detected our SQL injection attempt and prevented the malicious request from ever reaching our web server. Thus, the solution works.
 
 ### Botnet Attack
 A botnet attack is a type of Distributed Denial of Service attack in which an attacker recruits a network of "zombies," or systems that the attacker has gained control of in such a way that they may coordinate those systems to generate an inordinate amount of traffic to a web server. The botnet devices will often continue to operate as normal for month until they are "awakened" and begin sending high rates of requests to a singular web server or a group of webservers owned by the target. This overwhelms the web server, either causing it to crash or taking up so much space that those who are not in the botnet (actual users) can no longer access the site. This could also be used to submit an overwhelming amount of fake help tickets or sales, drowning out our actual users and rendering our data useless. When we are overwhelmed by an amount of requests, that is called [resource exhaustion](https://docs.google.com/presentation/d/1ZrCdqAZtqnohtQdpQ-lpZy753lCltf2LOXTIXIOLQ_E/edit#slide=id.g2eb54699701_0_10).
@@ -41,7 +73,7 @@ A botnet attack is a type of Distributed Denial of Service attack in which an at
 #### Solution  
 The goal of this solution is going to be to make sure that anyone who visits our site is an actual user and to prevent unwanted traffic. We will do this by setting up a Captcha System through AWS WAF which will require all users pass through a Captcha before actually getting to our website. Thus, connections without a human entity behind them will fail to reach our site and input poor data or overwhelm it. W
 
-1. We first set up our Web Application Firewall Access Control List as shown [here](https://github.com/shselbst/DDoS-IPS/wiki/Setting-up-Web-Application-Firewall-for-Your-EC2-Instance) 
+1. Go to the Web ACL you created earlier
 2. Navigate to the Rules tab of your Web ACL
 3. Click Add rule and create your own rule 
 ![Screenshot (15)](https://github.com/user-attachments/assets/5c2fb9cb-3d94-4b34-aec6-78f0fe0327b8)
