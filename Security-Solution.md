@@ -85,7 +85,7 @@ Cross-site scripting is a type of web application exploit in which an attacker i
 There are two types of XSS or cross-site scripting: reflected and stored. Reflected XSS executes and appears immediately after it is submitted. This could be as simple as an alert appearing on the user's screen or redirecting them to a malicious site. For the purposes of this project, we will use reflected XSS on our self rather than a different end user. Stored XSS is javascript stored in a database such that it executes when that item is retrieved from the database. 
 #### Reflected XSS
 In this case, we will be using the below javascript enclosed in html <script> tags to redirect the user to this site. On the submission page, php script [here](https://github.com/shselbst/DDoS-IPS/blob/main/submit_ticket.php) displays the user's email back to them, but it does not validate that field at all, so we can enter some javascript in the email field as shown below.
-```
+```html
 <script>window.location.href = 'https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution';</script>
 ```
 ![Screenshot (24)](https://github.com/user-attachments/assets/5f713898-38c0-49d0-bfef-14140c7e7fbd)
