@@ -4,7 +4,7 @@
 This solution focuses primarily on the prevention of Distributed Denial of Service attacks and common web application exploits. 
 
 # Issues & Solutions
-Here we establish current vulnerabilities of the organization.
+Here we establish current vulnerabilities of the organization and how this solution addresses them.
 
 ### SQL Injection 
 SQL injection occurs when an attacker submits malicious SQL queries into a user-interactable text-field tied to an SQL table. This can be used to add, see, change, or delete items in the connected table and so is important to prevent. 
