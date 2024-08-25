@@ -6,3 +6,4 @@
 - [Rate-limiting](https://developers.cloudflare.com/learning-paths/application-security/rate-limiting/features/)
 - [Testing rate limit rule with loadtest](https://www.youtube.com/watch?v=giom15lKzJ8) 
 - [Class slides on XSS and javascript](https://docs.google.com/presentation/d/1awG3jlmGXnlFzdvuZ_F1Wnpfr5xFRzs7bIF-HGEICF4/edit#slide=id.g2f0e52b97e6_0_458)
+- [WAF SQL Injection Rule](https://www.youtube.com/watch?v=dgRrW3X35Hk)
