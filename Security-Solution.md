@@ -105,6 +105,21 @@ Now instead of being redirected we see the following on the next page:
 ![Screenshot (26)](https://github.com/user-attachments/assets/f40f2e6d-b685-4891-93f8-cfe561c69dc0)
 
 #### Stored XSS
+With stored XSS, we will also be redirecting users to our website, but now we will do it for anyone who visits the website. Note that the website displays the recent issue submissions by other users, a great tool for telling if everyone is having an issue or just you. However, because whatever is stored as an "issue" in the help ticket database is retrieved on this page for all users, if we submit some javascript as our issue, that javascript will execute for every visitor unless we validate and normalize input. 
+
+Typically when someone views the submission page it looks like this: 
+![Screenshot (27)](https://github.com/user-attachments/assets/8de00b98-65ea-4873-97b6-7dff2fee345a)
+
+note: we assume that at this point the script utilizes prepared statements as a solution to sql injection for demonstration of this vulnerability
+Let us submit the same javascript from the reflected XSS example as an issue: 
+![Screenshot (28)](https://github.com/user-attachments/assets/9a9e5928-b091-4459-b685-e79d66e0ee83)
+
+Observe the javascript now is in our SQL table: 
+![Screenshot (29)](https://github.com/user-attachments/assets/6e8298e5-e43d-4ca2-9c28-3952750bccd8)
+
+Just like before it is a bit difficult to show, but since this javascript in "<script>" tags is now displayed on every user's browser, everyone who visits the site will be redirected. In this case, we are also applying a denial of service to the customer service portion of the website.
+
+
 ##### Solution
 
 ### Breach of Confidentiality of Financial Info
