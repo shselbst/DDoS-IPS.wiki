@@ -126,7 +126,7 @@ To solve this issue, we must do the same as with the reflected XSS solution and 
 ```
  $issue = $_POST['issue'];
 ```
-Becomes
+becomes
 ```
  $issue = htmlspecialchars($_POST['issue']);
 ```
@@ -134,7 +134,7 @@ and
 ```
  echo "<br />".$row['issue']."<br />";
 ```
-Becomes
+becomes
 ```
  echo "<br />".htmlspecialchars($row['issue'])."<br />";
 ```
