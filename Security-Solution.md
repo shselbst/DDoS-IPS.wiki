@@ -9,13 +9,29 @@ Here we establish current vulnerabilities of the organization and how this solut
 ### SQL Injection 
 SQL injection occurs when an attacker submits malicious SQL queries into a user-interactable text-field tied to an SQL table. This can be used to add, see, change, or delete items in the connected table and so is important to prevent. 
 
-On the customer service page of the organization, the user may submit their email and list an issue they've been having. 
-![Screenshot (4)](https://github.com/user-attachments/assets/d74d97a1-05a1-40b5-aa5e-285228231c96)
-We can use SQL injection to alter the values of previous tickets. See the original php code below.
+On the sales page of the organization, the user submits their financial information, and on the next page, they are told the package will be shipped to their address.
+![Screenshot (32)](https://github.com/user-attachments/assets/8c2e59e1-59d5-4a5d-bc88-0941679e96e3)
+![Screenshot (33)](https://github.com/user-attachments/assets/86df8ba1-4576-4124-bf64-a140daeefe15)
+
+In order to get our address in a way that makes sure the order was successful, the php behind the make_order page contains the following code:
 ```php
-$conn->query("INSERT INTO help_tickets (email, issue) VALUES ('$email', '$issue')");
+// check if everything was put in the table correctly (will tell them their address if so)
+    $sql2 =  "SELECT shipping_address FROM orders WHERE cc_number = '$cc_number'";
+    $response = $conn->query($sql2);
+    if ($response->num_rows > 0) { // if tje tab;e isnt empty
+         $row = $response->fetch_assoc(); // grab the first row
+         $this_shipping_address = "the given address ". $row['shipping_address'];
+     } else {
+        $this_shipping_address = "ORDER UNSUCCESSFUL";
+     }
 ```
-Say when we process the 'issue' part of the submission, we limit it to 200 characters, and we do this to manage how much space ..... **COME BACK TO**
+We can use SQL injection to see the value of another user's address by focusing on the SQL query above
+```SQL
+$sql2 =  "SELECT shipping_address FROM orders WHERE cc_number = '$cc_number'";
+```
+If we instead of putting our actual credit card number in the table, put part of an SQL query, we can alter our output. 
+```
+```
 
 #### Solution
 
