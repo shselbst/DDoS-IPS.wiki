@@ -256,7 +256,19 @@ Now, when we submit new tickets, we see the following page:
 Thus, our solution works.
 
 #### Further XSS protection: 
-We can also 
+We can also use the WAF we created earlier to implement an anti-xss rule. 
+
+1. Navigate to the Rules tab of your Web ACL
+2. Click Add rule and create your own rule 
+![Screenshot (15)](https://github.com/user-attachments/assets/5c2fb9cb-3d94-4b34-aec6-78f0fe0327b8)
+3. Name your rule something like "block_xss"
+4. Alter the "If a request matches the statement" section to inspect the URI path with a match type of "Contains XSS injection attacks"
+![Screenshot (31)](https://github.com/user-attachments/assets/baad40b7-7872-46a0-a06e-af7c2cd6104d)
+5. Make sure you have selected "Block" in the Action section
+6. Finish creating your rule
+
+This should now block most requests to the web server which may contain XSS attempts.
+
 
 ### Breach of Confidentiality of Financial Info
 #### Breach at Rest
