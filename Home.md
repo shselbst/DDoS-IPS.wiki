@@ -7,20 +7,35 @@ This project seeks to provide a cloud-based cybersecurity solution to help defen
 
  * See [Target Organization Page](https://github.com/shselbst/DDoS-IPS/wiki/DDoS%E2%80%90IPS-Wiki-Target-Organization) for information on the example organization this solution will be deployed on for testing and proof of efficacy.
 
-* See [Organization Deployment Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Deployment) for information on how to deploy the example organization
+* See [Organization Deployment Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Deployment) for information on how to deploy the example organization. This doubles as installation/deployment instructions for the VPC & Subnets, Security Groups, and S3 Bucket Rules since they are set up in line with your organization.
 
 * See [Organization Functionality Testing Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing) for information on what interaction with and within the organization looks like
+
+* See [Security Solution Page](https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution) for information on the issues and solutions implemented not in tandem with the organization. This doubles as the installation/deployment page for the AWS WAF ACL and XSS Input Validation Script features.
 
 * See [References Page](https://github.com/shselbst/DDoS-IPS/wiki/Other-References) for information used in developing this project like tutorials and documentation
 
 ### Features & System Design
 ![SystemDesign](https://github.com/user-attachments/assets/8cb32b36-d555-4832-a341-10ef88be0dba)
 
-#### VPC & Subnets
-#### Security Groups
-#### S3 Bucket Rules
-#### AWS WAF ACL
-#### XSS Input Validation Script
+
+
+### Reflection & Troubleshooting:
+When I started the project, I did not expect so much learning to come out of it. I had thought it would be an application of the skills I already gained, but it quickly became more than that. I may have been using skills that we learned in the class, but I found myself working 
+
+My favorite part about this project was by far making and testing the solution. I spent several hours finding vulnerabilities in my application and figuring out ways I could leverage them to have a noticeable impact. It was my first time identifying actual vulnerabilities in code and application fully on my own. When I figured out how to do the stored cross-site scripting, I kept getting my friends to submit help tickets to show them how it would redirect you. Finding the solutions was fun to but not quite as much since a lot of that was just following online tutorials.
+
+When implementing the solution, I found it hard to stop and say "That's enough." I kept wanting to bite off more than I could chew, and originally I wanted to include encryption of data in transit and at rest because if my security solution fails, I want that information to be protected. But I realized that 1. This encryption is an entirely different topic and solution & 2. I did not have time to implement two whole projects. So I had to scrap that part. Because there are so many ways to attack a system, I found it really hard to be satisfied with the breadth of security I was providing. 
+
+
+#### Some issues I encountered:
+* Amazon RDS and IAM. Originally, I had planned to use Amazon RDS to store most of my project information, but since we are accessing AWS through student accounts, we were barred from using this resource -- same with IAM. Instead of using RDS, I ended up having internal EC2 instances hosting SQL tables that I would have the external web application send SQL requests in order to update, which was inconvenient, but it ended up being okay. 
+* Interacting with the VPC and Subnets. The way the project is set up, we've got a VPC with an internal and external subnet. There is one admin user on the internal subnet who has the ability to ssh into the external instances. And obviously the internal subnet in which the admin lies shouldn't be accessible by anyone outside the organization, but the only other people are those in the external subnet and that cannot have ssh access to the internal subnet. I realized I had no way to connect to the admin in the internal subnet. I panicked about this for a bit, but eventually realized I could allow a rule to permit ssh from my local IP to the internal subnet, and so I did.
+  * Internal subnet and the internet. At first, I had wanted the internal subnet to be **completely** cut off from the internet - because that's the safest way to be. However, I quickly ran into problems. I could not download anything from within the internal subnet, and I could not send MySQL requests to it. It was blocked off from the world, including the tools I needed to download to make it useful. At first I had wanted to temporarily connect it to an internet gateway and remove it whenever i wasn't downloading anything, but then I realized it still had to communicate with my web application to get sql requests, so eventually I had to keep it connected to the internet gateway and just use a more restrictive security group.
+* Making sure security groups, routing tables, subnets, and load balancers all agree on what traffic can flow and where. At the start, I had a LOT of issues when my various means of controlling traffic flow would disagree in some way, allowing this specific type of traffic in all places except one and then hunting that spot down. I feel like this taught me very quickly how important abstraction of your system is. I started drawing out the different traffic control services and what they blocked or allowed so I could better identify the source of my problems, rather than hunting around AWS for half an hour. 
+* Creating a "tool" for security problems related to application code. When it comes to web application vulnerabilities, a lot of attackers take advantage of poor code writing like failing to validate and normalize user input. It is incredibly difficult to write a tool that will automatically take care of this for users within the time constraints of this project AND still have the solutions on the cloud. When it came to SQL prepared statements, I didn't see any way for me to reasonably write a tool to change people's code to "prepare" their statements for them, so I focused on using the Web Application Firewall for this. However when it came to validating inputs against cross-site scripting using htmlspecialchars(), I felt like I had the  time to at least attempt it, wholly uncertain it would work. I ended up spending several hours writing a [small bash script](https://github.com/shselbst/DDoS-IPS/blob/5c7dc9dc212bef65d185b349062dcf143fdb369e/xss_sol.sh) which uses regular expressions. I think this part taught me a LOT about regex and also about figuring out alternate solutions to fit my needs.
+* There are some parts of the organization that never fully came together, but I was able to implement the security solution without it being impacted by this. When a user tries to select a product and and quantity on the sales page or when they make a purchase, the external EC2 instance is meant to send that data to an EC2 instance located in the internal subnet, because the confidentiality of that information is important. However, despite many hours of attempting and office hours, I was unable to get that to work properly. 
+
 
 ### Other notes:
 Notice that application code does not contain prepared statements in all cases. For purposes of testing cloud security solutions this was removed. Feel free to refer to the [solutions page](https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution) where I stress the importance of prepared statements but also the fact that there is no tool to insert prepared statements into the application code and so they were omitted from being an explicit part of the solution tools in favor of cloud-based solutions. However, they should be used in tandem. It is due to time limitations and interests of testing our solutions that they are not included in every aspect of the application code here.
