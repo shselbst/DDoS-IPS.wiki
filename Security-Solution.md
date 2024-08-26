@@ -243,7 +243,7 @@ Notice how when it grabs from POST it does not validate. If we run this through 
 This script, as you will see below is now more resistant to XSS attacks when put through this solution script.
 
 #### Reflected XSS
-In this case, we will be using the below javascript enclosed in html <script> tags to redirect the user to this site. On the submission page, php script [here](https://github.com/shselbst/DDoS-IPS/blob/main/submit_ticket.php) displays the user's email back to them, but it does not validate that field at all, so we can enter some javascript in the email field as shown below.
+In this case, we will be using the below javascript enclosed in html <script> tags to redirect the user to this site. On the submission page, php script [here](https://github.com/shselbst/DDoS-IPS/blob/cee0cd9e7feab64f6e6925810b1cb79a89fc388d/Application%20Code/submit_ticket.php) displays the user's email back to them, but it does not validate that field at all, so we can enter some javascript in the email field as shown below.
 ```html
 <script>window.location.href = 'https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution';</script>
 ```
