@@ -9,7 +9,7 @@ This project seeks to provide a cloud-based cybersecurity solution to help defen
 
 * See [Organization Deployment Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Deployment) for information on how to deploy the example organization. This doubles as installation/deployment instructions for the VPC & Subnets, Security Groups, and S3 Bucket Rules since they are set up in line with your organization.
 
-* See [Organization Functionality Testing Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing) for information on what interaction with and within the organization looks like
+* See [Organization Functionality Testing Page](https://github.com/shselbst/DDoS-IPS/wiki/Organization-Testing) for information on what interaction with and within the organization looks like and proof of effective solution for S3 Buckets, Security Groups, and the VPC
 
 * See [Security Solution Page](https://github.com/shselbst/DDoS-IPS/wiki/Security-Solution) for information on the issues and solutions implemented not in tandem with the organization. This doubles as the installation/deployment page for the AWS WAF ACL and XSS Input Validation Script features.
 
