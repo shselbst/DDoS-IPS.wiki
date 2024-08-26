@@ -43,8 +43,10 @@
 - [SSH into Sales & Customer Service Instance with successful "ls"](https://github.com/user-attachments/assets/4c4d48c3-14fa-4f1e-b265-019433431cf5)
 ### Able to SSH into EC2 Instance located in the internal subnet using private IP
 - [SSH into Inventory and Sales Instance with successful description of inventory database](https://github.com/user-attachments/assets/bd7aa114-ad75-4f20-89f8-be3e8a148919)
-### Successful Communication from External to External Subnet
-- [Successful Pings](https://github.com/user-attachments/assets/bd660869-fd10-4ad5-a8ec-f7f29ef35bd5)
+### Communication from Internal Admin to EC2 in Internal Subnet blocked by Security Group
+![Screenshot (42)](https://github.com/user-attachments/assets/8ec43d06-806c-42b4-b5a2-dbd82d242526)
+### Successful Communication from Internal Admin to External Subnet
+![Successful Pings](https://github.com/user-attachments/assets/a70f130c-16d4-4384-ad14-b118e7c585c1)
 
 ## VPC Isolation
 ### Unsuccessful communications from IP outside VPC to internal subnet: [image](https://github.com/user-attachments/assets/daf6d55d-1b49-4da9-a6de-458202dc2dc7)
