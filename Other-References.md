@@ -6,7 +6,7 @@
 5. [Rate-limiting; Security Solution](https://developers.cloudflare.com/learning-paths/application-security/rate-limiting/features/)
 6. [Testing rate limit rule with loadtest; Security Solution](https://www.youtube.com/watch?v=giom15lKzJ8) 
 7. [Class slides on XSS and javascript; Security Solution](https://docs.google.com/presentation/d/1awG3jlmGXnlFzdvuZ_F1Wnpfr5xFRzs7bIF-HGEICF4/edit#slide=id.g2f0e52b97e6_0_458)
-8. [WAF SQL Injection Rule](https://www.youtube.com/watch?v=dgRrW3X35Hk)
+8. [WAF SQL Injection Rule; Security Solution](https://www.youtube.com/watch?v=dgRrW3X35Hk)
 9. [Using scp for file transfer; Organization Deployment](https://www.man7.org/linux/man-pages/man1/scp.1.html)
 10. [Prepared Statements; Security Solution](https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html)
 11. [htmlspecialchars in XSS; Security Solution](https://www.php.net/manual/en/function.htmlspecialchars.php)
