@@ -1,5 +1,5 @@
 # References
-1. [Some syntax surrounding php and mysql integration](https://www.w3schools.com/php/php_mysql_connect.asp)
+1. [Some syntax surrounding php and mysql integration; Used in Organization Deployment and other testing](https://www.w3schools.com/php/php_mysql_connect.asp)
 2. [Spoofing Attacks; Security Solutions](https://www.cloudflare.com/learning/ddos/glossary/ip-spoofing/)
 3. [Setting up AWS WAF; Setting up Web Application Firewall for Your EC2 Instance](https://www.youtube.com/watch?v=FHRXXrQ765M)
 4. [Class slides on DoS and DDoS; Security Solution](https://docs.google.com/presentation/d/1ZrCdqAZtqnohtQdpQ-lpZy753lCltf2LOXTIXIOLQ_E/edit#slide=id.g2eb54699701_0_10)
